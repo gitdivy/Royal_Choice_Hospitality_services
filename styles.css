@@ -35,6 +35,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -43,6 +44,7 @@ body {
   color: var(--ink);
   background: var(--bg-canvas);
   line-height: 1.55;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1891,7 +1893,7 @@ input[type="range"] {
 }
 
 /* Responsive */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .hero-grid,
   .diagnostic-panel,
   .booking-body,
@@ -1901,12 +1903,13 @@ input[type="range"] {
   }
 
   .services-grid,
-  .reviews-grid {
+  .reviews-grid,
+  .process-grid,
+  .trust-strip-inner {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .process-grid,
-  .trust-strip-inner {
+  .diagnostic-tabs {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1920,7 +1923,7 @@ input[type="range"] {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .search-pill {
     flex-direction: column;
     align-items: stretch;
@@ -1933,6 +1936,58 @@ input[type="range"] {
     height: 1px;
   }
 
+  .pill-submit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .vip-banner {
+    padding: 1.75rem;
+  }
+
+  .vip-banner-cta {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .vip-price-callout {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    height: 66px;
+    gap: 0.75rem;
+  }
+
+  .brand-crest {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-text strong {
+    font-size: 1.15rem;
+  }
+
+  .brand-text small {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .call-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .hero {
+    padding: 2.25rem 0 2.75rem;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+
   .services-grid,
   .reviews-grid,
   .process-grid,
@@ -1942,15 +1997,96 @@ input[type="range"] {
   .plan-cards,
   .modal-addons,
   .form-row-2,
-  .payment-options {
+  .payment-options,
+  .diag-metrics {
     grid-template-columns: 1fr;
   }
 
-  .vip-banner-cta {
+  .estimator-card {
+    padding: 1.25rem;
+  }
+
+  .estimator-top {
+    flex-direction: column;
     align-items: flex-start;
   }
 
-  .vip-price-callout {
-    text-align: left;
+  .service-card-foot {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .service-card-foot .btn {
+    flex: 1 1 auto;
+  }
+
+  .modal-backdrop {
+    padding: 0.5rem;
+  }
+
+  .modal-shell {
+    max-height: 94dvh;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-header,
+  .booking-body,
+  .modal-footer {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .paywall-shell {
+    padding: 1.35rem 1.1rem;
+  }
+
+  .stepper {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0.75rem 1.1rem;
+    gap: 0.55rem;
+  }
+
+  .slot-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recap-list {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .recap-list dt {
+    margin-top: 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .vip-upsell-inline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .footer-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 400px) {
+  .call-btn span {
+    display: none;
+  }
+
+  .call-btn {
+    padding: 0.55rem 0.7rem;
+  }
+
+  .announcement-bar {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.75rem;
   }
 }
