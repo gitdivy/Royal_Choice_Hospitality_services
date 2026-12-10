@@ -147,19 +147,37 @@
 
   heroService.addEventListener("change", () => {
     state.estService = heroService.value;
-    renderEstimator();
+    // ---------- 8. Sticky Header Scroll State ----------
+  const siteHeader = document.getElementById("siteHeader");
+  window.addEventListener("scroll", () => {
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 16);
+  }, { passive: true });
+
+  renderEstimator();
   });
 
   heroSize.addEventListener("change", () => {
     state.estSize = Number(heroSize.value);
     estRoomsSlider.value = state.estSize;
-    renderEstimator();
+    // ---------- 8. Sticky Header Scroll State ----------
+  const siteHeader = document.getElementById("siteHeader");
+  window.addEventListener("scroll", () => {
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 16);
+  }, { passive: true });
+
+  renderEstimator();
   });
 
   estRoomsSlider.addEventListener("input", () => {
     state.estSize = Number(estRoomsSlider.value);
     if (state.estSize <= 4) heroSize.value = String(state.estSize);
-    renderEstimator();
+    // ---------- 8. Sticky Header Scroll State ----------
+  const siteHeader = document.getElementById("siteHeader");
+  window.addEventListener("scroll", () => {
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 16);
+  }, { passive: true });
+
+  renderEstimator();
   });
 
   document.querySelectorAll(".chip-toggle").forEach((chip) => {
@@ -214,6 +232,10 @@
       document.getElementById("diagSafety").textContent = d.safety;
       document.getElementById("diagWarranty").textContent = d.warranty;
       document.getElementById("diagList").innerHTML = d.list.map((item) => `<li>${item}</li>`).join("");
+      const panel = document.getElementById("diagnosticPanel");
+      panel.classList.remove("diag-animate");
+      void panel.offsetWidth;
+      panel.classList.add("diag-animate");
     });
   });
 
@@ -545,6 +567,12 @@
       paywallModal.hidden = true;
     }
   });
+
+  // ---------- 8. Sticky Header Scroll State ----------
+  const siteHeader = document.getElementById("siteHeader");
+  window.addEventListener("scroll", () => {
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 16);
+  }, { passive: true });
 
   renderEstimator();
 })();
